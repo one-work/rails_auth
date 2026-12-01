@@ -9,7 +9,7 @@ module Auth
       attribute :host, :string
       attribute :note, :string
       attribute :enabled, :boolean
-      attribute :official, :boolean
+      attribute :official, :boolean, default: false
 
       belongs_to :creator, class_name: 'User', optional: true
 
@@ -21,6 +21,8 @@ module Auth
       scope :official, -> { where(official: true) }
 
       validates :host, presence: true
+
+      after_save :sync_to_views, if: -> { saved_change_to_official? }
     end
 
     def url
@@ -30,6 +32,10 @@ module Auth
         _host = "https://#{host}"
       end
       URI(_host).to_s
+    end
+
+    def sync_to_views
+      app_views.update_all(official: official)
     end
 
   end
