@@ -10,6 +10,7 @@ module Auth
         :host,
         :note,
         :enabled,
+        :official,
         :logo
       )
     end

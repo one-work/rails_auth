@@ -9,6 +9,7 @@ module Auth
       attribute :host, :string
       attribute :note, :string
       attribute :enabled, :boolean
+      attribute :official, :boolean
 
       belongs_to :creator, class_name: 'User', optional: true
 
@@ -17,6 +18,7 @@ module Auth
       has_one_attached :logo
 
       scope :enabled, -> { where(enabled: true) }
+      scope :official, -> { where(official: true) }
 
       validates :host, presence: true
     end

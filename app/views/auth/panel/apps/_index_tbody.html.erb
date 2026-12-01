@@ -5,11 +5,18 @@
   </div>
   <p class="text-grey"><%= model.note %></p>
 </td>
-<td><%= model.appid %></td>
-<td class="family-monospace"><%= model.key %></td>
+<td>
+  <p><%= model.appid %></p>
+  <p class="family-monospace"><%= model.key %></p>
+</td>
 <td><%= model.host %></td>
 <td>
   <%= form_with theme: 'switch', model: model, url: { action: 'update', id: model.id }, data: { controller: 'input' } do |f| %>
     <%= f.checkbox :enabled, data: { action: 'input#submit' }, id: nil %>
+  <% end %>
+</td>
+<td>
+  <%= form_with theme: 'switch', model: model, url: { action: 'update', id: model.id }, data: { controller: 'input' } do |f| %>
+    <%= f.checkbox :official, data: { action: 'input#submit' }, id: nil %>
   <% end %>
 </td>

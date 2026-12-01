@@ -2,7 +2,10 @@
   <p><%= Auth::App.human_attribute_name(:name) %></p>
   <p><%= Auth::App.human_attribute_name(:note) %></p>
 </th>
-<th><%= Auth::App.human_attribute_name(:appid) %></th>
-<th><%= Auth::App.human_attribute_name(:key) %></th>
+<th>
+  <p><%= Auth::App.human_attribute_name(:appid) %></p>
+  <p><%= Auth::App.human_attribute_name(:key) %></p>
+</th>
 <th><%= Auth::App.human_attribute_name(:host) %></th>
 <th><%= Auth::App.human_attribute_name(:enabled) %></th>
+<th><%= Auth::App.human_attribute_name(:official) %></th>
