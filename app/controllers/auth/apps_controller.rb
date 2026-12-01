@@ -9,7 +9,15 @@ module Auth
       end
 
       @star_ids = AppView.where(session_id: session.id.to_s, starred: true).pluck(:app_id)
-      @apps = App.enabled.with_attached_logo.page(params[:page])
+
+      q_params = {}
+      q_params.merge! params.permit('name-like')
+
+      if q_params.present?
+        @apps = App.enabled.with_attached_logo.where(q_params).page(params[:page])
+      else
+        @apps = App.none
+      end
     end
 
     def star

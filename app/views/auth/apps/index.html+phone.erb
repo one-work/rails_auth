@@ -1,13 +1,13 @@
 <%= render 'filter_bar' %>
 
-<div class="fixed-grid has-4-cols remove-child">
-  <div id="star_container" class="grid"><%= render partial: 'app_view', collection: @app_views, as: :model %></div>
-</div>
-
 <div class="card">
   <div class="card-image">
     <%= image_tag 'banners/head.png', class: 'image' %>
   </div>
+</div>
+
+<div class="fixed-grid has-4-cols remove-child">
+  <div id="star_container" class="grid"><%= render partial: 'app_view', collection: @app_views, as: :model %></div>
 </div>
 
 <div class="card">
