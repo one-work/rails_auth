@@ -7,12 +7,11 @@ module Auth
       AppView.viewed.includes(app: { logo_attachment: :blob }).where(session_id: session.id.to_s).order(view_at: :desc).limit(4).each do |app_view|
         @app_views << app_view unless @app_views.include?(app_view)
       end
-
       @star_ids = AppView.where(session_id: session.id.to_s, starred: true).pluck(:app_id)
+      @app_officials = App.official.with_attached_logo
 
       q_params = {}
       q_params.merge! params.permit('name-like')
-
       if q_params.present?
         @apps = App.enabled.with_attached_logo.where(q_params).page(params[:page])
       else
