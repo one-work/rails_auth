@@ -3,11 +3,12 @@ module Auth
     before_action :set_app, only: [:log, :star, :unstar]
 
     def index
-      @app_views = AppView.normal.includes(app: { logo_attachment: :blob }).where(session_id: session.id.to_s, starred: true).order(view_at: :desc).limit(4).to_a
-      AppView.viewed.includes(app: { logo_attachment: :blob }).where(session_id: session.id.to_s).order(view_at: :desc).limit(4).each do |app_view|
+      session_id = get_session
+      @app_views = AppView.normal.includes(app: { logo_attachment: :blob }).where(session_id: session_id, starred: true).order(view_at: :desc).limit(4).to_a
+      AppView.viewed.includes(app: { logo_attachment: :blob }).where(session_id: session_id).order(view_at: :desc).limit(4).each do |app_view|
         @app_views << app_view unless @app_views.include?(app_view)
       end
-      @star_ids = AppView.normal.where(session_id: session.id.to_s, starred: true).pluck(:app_id)
+      @star_ids = AppView.normal.where(session_id: session_id, starred: true).pluck(:app_id)
       @app_officials = App.official.with_attached_logo
 
       q_params = {}
@@ -21,7 +22,7 @@ module Auth
     end
 
     def star
-      @app_view = @app.app_views.find_or_initialize_by(session_id: session.id.to_s)
+      @app_view = @app.app_views.find_or_initialize_by(session_id: get_session)
       @app_view.starred = true
       @app_view.view_at = Time.current
       @app_view.save
@@ -30,7 +31,7 @@ module Auth
     end
 
     def unstar
-      @app_view = @app.app_views.find_by(starred: true, session_id: session.id.to_s)
+      @app_view = @app.app_views.find_by(starred: true, session_id: get_session)
       if @app_view.present?
         @app_view.destroy
       end
@@ -39,7 +40,7 @@ module Auth
     end
 
     def log
-      @app_view = @app.app_views.find_or_initialize_by(session_id: session.id.to_s)
+      @app_view = @app.app_views.find_or_initialize_by(session_id: get_session)
       @app_view.view_at = Time.current
       @app_view.save
     end
