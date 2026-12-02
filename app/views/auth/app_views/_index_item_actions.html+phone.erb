@@ -1,0 +1,17 @@
+<div id="tr_<%= model.id %>" class="media">
+  <div class="media-left">
+  <% if model.app.logo.attached? %>
+    <%= image_tag model.app.logo.variant(resize_to_limit: [64, 64]), class: 'image is-64x64' %>
+  <% else %>
+    <%= image_tag 'logo_organ.png', class: 'image is-64x64' %>
+  <% end %>
+  </div>
+  <div class="media-content">
+    %= yield %>
+  </div>
+  <div class="media-right">
+    <%= button_to({ action: 'destroy', id: model.id }, method: :delete, class: 'button is-borderless') do %>
+      <%= svg_tag 'trash' %>
+    <% end %>
+  </div>
+</div>
