@@ -9,12 +9,12 @@
 <div class="card as-transparent">
   <div class="card-header">
     <span class="size-7 has-border-left-primary">应用</span>
-    <%= link_to({ controller: 'app_views' }) do %>
+    <%= link_to({ controller: 'app_views' }, class: 'size-7') do %>
       <span><%= t('auth.app_views.index.title') %></span>
       <%= svg_tag 'chevrons-right' %>
     <% end %>
   </div>
-  <div class="card-body">
+  <div class="card-body as-boxed p-2">
     <div class="fixed-grid has-4-cols">
       <div class="grid"><%= render partial: 'app', collection: @app_officials, as: :model %></div>
       <div id="star_container" class="grid">
