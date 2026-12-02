@@ -12,6 +12,7 @@ module Auth
 
       q_params = {}
       q_params.merge! params.permit('name-like')
+      q_params.compact_blank!
       if q_params.present?
         @apps = App.enabled.with_attached_logo.default_where(q_params).page(params[:page])
       else
