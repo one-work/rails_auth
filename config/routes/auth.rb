@@ -21,6 +21,7 @@ namespace 'auth', defaults: { business: 'auth' } do
       post :unstar
     end
   end
+  resources :app_views
 
   namespace :admin, defaults: { namespace: 'admin' } do
     root 'home#index'

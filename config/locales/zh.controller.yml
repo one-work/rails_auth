@@ -49,6 +49,12 @@ zh:
         title: 注册
       create:
         title: 注册
+    apps:
+      index:
+        title: 应用
+    app_views:
+      index:
+        title: 应用管理
     my:
       apps:
         index:
