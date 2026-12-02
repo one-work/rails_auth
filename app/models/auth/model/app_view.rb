@@ -14,7 +14,7 @@ module Auth
       scope :viewed, -> { where(official: false).where.not(view_at: nil) }
       scope :normal, -> { where(official: false) }
 
-      positioned on: [:organ_id, :parent_id]
+      positioned on: [:session_id]
 
       before_validation :sync_from_app
     end
