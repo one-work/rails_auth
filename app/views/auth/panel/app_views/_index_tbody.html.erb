@@ -1,4 +1,10 @@
-<td><%= model.session_id %></td>
+<td class="family-monospace"><%= model.session_id %></td>
 <td><%= model.starred %></td>
 <td><%= model.position %></td>
-<td><time data-controller="time"><%= model.view_at.to_fs(:iso8601) %></time></td>
+<td>
+<% if model.view_at.present? %>
+  <time data-controller="time"><%= model.view_at.to_fs(:iso8601) %></time>
+<% else %>
+  <time data-controller="time"><%= model.create_at.to_fs(:iso8601) %></time>
+<% end %>
+</td>
