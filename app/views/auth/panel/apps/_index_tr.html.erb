@@ -1,0 +1,10 @@
+<%=
+  tr_tag(
+    model,
+    {
+      href: url_for(controller: 'app_views', app_id: @app.id),
+      icon: 'list',
+      title: t('.app_views.index.title')
+    }
+  )
+%>

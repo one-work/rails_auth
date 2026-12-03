@@ -64,7 +64,9 @@ namespace 'auth', defaults: { business: 'auth' } do
       end
     end
     resources :sessions
-    resources :apps
+    resources :apps do
+      resources :app_views
+    end
     resources :user_tags do
       resources :user_taggeds
     end
