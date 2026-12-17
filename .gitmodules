@@ -1,4 +1,4 @@
 [submodule "test/dummy"]
   path = test/dummy
-  url = git@github.com:one-work/dummy.git
+  url = ../dummy.git
 
