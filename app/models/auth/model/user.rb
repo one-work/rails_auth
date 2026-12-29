@@ -64,7 +64,6 @@ module Auth
       end
     end
 
-    ##
     # pass login params to this method;
     def can_login?(password)
       if disabled?
@@ -80,6 +79,14 @@ module Auth
         errors.add :base, :wrong_name_or_password
         false
       end
+    end
+
+    def session(host: nil, **options)
+      sessions.effective.where(identity: nil, member_id: nil, host: host).take || sessions.create(host: host, **options)
+    end
+
+    def auth_token(host: nil)
+      session(host: host).once_token
     end
 
     def support_password_login?
