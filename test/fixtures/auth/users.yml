@@ -7,4 +7,3 @@ default: &default
   last_login_ip: MyString
   disabled: false
   source: MyString
-  invited_code: MyString
