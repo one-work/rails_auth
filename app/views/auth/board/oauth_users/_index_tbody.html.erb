@@ -5,9 +5,7 @@
   </div>
   <p>
     <span class="tag"><%= model.type_i18n %></span>
-    <% if model.respond_to?(:app) && model.app %>
-      <span><%= model.app.name %></span>
-    <% end %>
+    <span><%= model.app_name %></span>
   </p>
 </td>
 <td>
