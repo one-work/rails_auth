@@ -18,5 +18,5 @@
   <%= button_to({ controller: 'auth/board/oauth_users', action: 'destroy', id: model.id }, method: :delete, data: { turbo_confirm: t('.destroy.confirm') }, class: 'button is-small is-warning') do %>
     <span><%= t('.destroy.title') %></span>
   <% end %>
-  <%= button_to t('.update_token'), "/auth/#{model.provider}", class: 'button is-small is-success', form: { data: { turbo: false } } %>
+  <%= button_to t('.update_token'), "/auth/#{model.provider}", params: { state: model.app.state }, class: 'button is-small is-success', form: { data: { turbo: false } } %>
 </td>

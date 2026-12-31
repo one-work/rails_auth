@@ -4,6 +4,8 @@ module Auth
 
     included do
       attribute :provider, :string, default: 'github'
+
+      belongs_to :app, class_name: 'Markdown::GithubApp'
     end
 
     def assign_info(oauth_params)
@@ -17,7 +19,8 @@ module Auth
     end
 
     def client
-      @client ||= Octokit::Client.new access_token: self.access_token
+      return @client if defined? @client
+      @client = Octokit::Client.new access_token: self.access_token
     end
 
     def issues
