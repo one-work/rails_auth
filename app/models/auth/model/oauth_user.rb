@@ -158,6 +158,9 @@ module Auth
       user.can_login?(password)
     end
 
+    def app_state
+    end
+
     def once_token
       auth_token
     end

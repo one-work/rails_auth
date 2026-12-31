@@ -23,6 +23,10 @@ module Auth
       @client = Octokit::Client.new access_token: self.access_token
     end
 
+    def app_state
+      app.state
+    end
+
     def issues
     end
 
