@@ -5,7 +5,7 @@ module Auth
     included do
       attribute :provider, :string, default: 'github'
 
-      belongs_to :app, class_name: 'Markdown::GithubApp', foreign_key: :appid, primary_key: :appid
+      belongs_to :app, class_name: 'Markdown::GithubApp', foreign_key: :appid, primary_key: :client_id
     end
 
     def assign_info(oauth_params)
