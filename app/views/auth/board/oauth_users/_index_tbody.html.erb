@@ -23,7 +23,7 @@
   %>
     <span><%= t('.destroy.title') %></span>
   <% end %>
-  <%= button_to model.app.oauth2_url, class: 'button is-small is-success', form: { data: { turbo: false } } do %>
+  <%= link_to model.app.oauth2_url, class: 'button is-small is-success', form: { data: { turbo: false } } do %>
     <span><%= t('.update_token') %></span>
   <% end if model.app %>
 </td>
