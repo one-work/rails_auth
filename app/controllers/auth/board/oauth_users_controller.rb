@@ -7,8 +7,7 @@ module Auth
       @oauth_users = current_user.oauth_users.order(appid: :asc).page(params[:page])
       @oauth_apps = []
 
-      github_app = GithubApp.where(default_params).take
-      if github_app
+      GithubApp.where(default_params).where.not(client_id: @oauth_users.pluck(:appid)).each do |github_app|
         @oauth_apps << { name: 'Github', app: github_app }
       end
 
