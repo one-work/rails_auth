@@ -7,12 +7,11 @@ module Auth
       @oauth_users = current_user.oauth_users.order(appid: :asc).page(params[:page])
       @oauth_apps = []
 
-      GithubApp.where(default_params).where.not(client_id: @oauth_users.pluck(:appid)).each do |github_app|
+      GithubApp.where.not(client_id: @oauth_users.pluck(:appid)).each do |github_app|
         @oauth_apps << { name: 'Github', app: github_app }
       end
 
-      wechat_app = Wechat::App.where(default_params).official.take
-      if wechat_app
+      Wechat::App.official.each do |wechat_app|
         @oauth_apps << { name: '微信', app: wechat_app }
       end
     end
